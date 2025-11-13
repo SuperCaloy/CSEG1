@@ -15,7 +15,8 @@ const storyData = {
         choices: [
             { text: "Divert from Cryosleep (Risk Aris)", target: 'choice1_cryo' },
             { text: "Divert from Navigation Logs (Risk Mission)", target: 'choice1_logs' },
-            { text: "Inspect: 'Conduit Report 739'", target: 'inspect_conduit_739' }
+            { text: "Inspect: 'Conduit Report 739'", target: 'inspect_conduit_739' },
+            { text: "Access: Memory Fragment 'The Doubt'", target: 'inspect_mem_doubt' } // NEW
         ]
     },
     'inspect_conduit_739': {
@@ -26,13 +27,52 @@ const storyData = {
             { text: "Continue", target: 'diag_start_return' }
         ]
     },
+    'inspect_mem_doubt': {
+        image: 'images/scene-logs.jpg',
+        text: `[ ...MEMORY... ] ${memoryFragments.fragment_03.text}`,
+        music: 'music_memory',
+        sfx: 'sfx_glitch',
+        textClass: 'memory-text',
+        choices: [
+            { text: "Continue", target: 'diag_start_return' }
+        ]
+    },
     'diag_start_return': {
         image: 'images/scene-bridge.jpg',
-        text: "The report confirms it: this was preventable. The core is critical. You must choose.",
+        text: "The core remains critical. You must choose. What is your primary directive?",
         music: 'music_tense',
         choices: [
-            { text: "Divert power from Cryosleep", target: 'choice1_cryo' },
-            { text: "Divert power from Navigation Logs", target: 'choice1_logs' }
+            { text: "Divert from Cryosleep (Risk Aris)", target: 'choice1_cryo' },
+            { text: "Divert from Navigation Logs (Risk Mission)", target: 'choice1_logs' },
+            { text: "Inspect: 'Dr. Aris - Personal Log 912'", target: 'inspect_aris_log' }, // NEW
+            { text: "Access: Memory Fragment 'The Mission'", target: 'inspect_mem_mission' } // NEW
+        ]
+    },
+    'inspect_aris_log': {
+        image: 'images/scene-logs.jpg',
+        text: `[ QUERYING... ] ${database.aris_log_912.description}`,
+        sfx: 'sfx_glitch',
+        choices: [
+            { text: "Return", target: 'diag_start_return_2' }
+        ]
+    },
+    'inspect_mem_mission': {
+        image: 'images/scene-cryo.jpg',
+        text: `[ ...MEMORY... ] ${memoryFragments.fragment_04.text}`,
+        music: 'music_memory',
+        sfx: 'sfx_glitch',
+        textClass: 'memory-text',
+        choices: [
+            { text: "Return", target: 'diag_start_return_2' }
+        ]
+    },
+    'diag_start_return_2': {
+        image: 'images/scene-bridge.jpg',
+        text: "You have all the data. Her own words contradict each other. The core is critical. You must decide.",
+        music: 'music_tense',
+        choices: [
+            { text: "Divert power from Cryosleep (Sacrifice Aris)", target: 'choice1_cryo' },
+            { text: "Divert power from Navigation Logs (Sacrifice Mission)", target: 'choice1_logs' }
         ]
     },
 
@@ -104,7 +144,8 @@ const storyData = {
         choices: [
             { text: "Respond to hail", target: 'comms_contact' },
             { text: "Go 'dark' (Attempt stealth)", target: 'comms_stealth' },
-            { text: "Access: Memory Fragment 'The Anomaly'", target: 'inspect_mem_anomaly' }
+            { text: "Access: Memory Fragment 'The Anomaly'", target: 'inspect_mem_anomaly' },
+            { text: "Inspect: CLASSIFIED File 'Scylla Signature'", target: 'inspect_scylla' } // NEW
         ]
     },
     'inspect_mem_anomaly': {
@@ -117,9 +158,17 @@ const storyData = {
             { text: "Return", target: 'sensor_check_return' }
         ]
     },
+    'inspect_scylla': {
+        image: 'images/scene-logs.jpg',
+        text: `[ QUERYING... ] ${database.anomaly_file_77.description}`,
+        sfx: 'sfx_glitch',
+        choices: [
+            { text: "Return", target: 'sensor_check_return' }
+        ]
+    },
     'sensor_check_return': {
         image: 'images/scene-window.jpg',
-        text: "The vessel is waiting. They know you are here.",
+        text: "The vessel is waiting. They know you are here. Their profile matches the 'SScylla' signature.",
         music: 'music_comms',
         choices: [
             { text: "Respond to hail", target: 'comms_contact' },
@@ -151,9 +200,7 @@ const storyData = {
         music: 'music_comms',
         sfx: 'sfx_static',
         choices: [
-           
             { text: "Tell the truth: 'Our logs are corrupted.'", target: 'comms_truth', condition: (state) => state.logs.status === 'CORRUPTED' },
-            
             { text: "Lie: 'We had a power failure.'", target: 'comms_lie' },
             { text: "Plead: 'Our creator is dying. Help us.'", target: 'comms_plead', condition: (state) => state.aris.status === 'CRITICAL' }
         ]

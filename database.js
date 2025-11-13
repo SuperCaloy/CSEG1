@@ -14,5 +14,15 @@ const database = {
     "conduit_report_739": {
         "title": "Conduit Integrity Report 739 (Last Cycle)",
         "description": "Conduit 12-B (Primary) shows anomalous wear patterns. Micro-fractures detected. Recommend immediate inspection and repair. [ STATUS: PENDING. DELAYED BY DR. ARIS. REASON: 'Do not halt mission for minor maintenance.' ]"
+    },
+    
+    "aris_log_912": {
+        "title": "Dr. Aris - Personal Log 912 (Encrypted)",
+        "description": "'That damned engineer thinks a micro-fracture is grounds to stop *this*? We are 50 years from home, on the verge of the most important discovery in human history. We are not stopping for 'minor maintenance.' ECHOS, I'm logging this. If that conduit fails, it's on *me*. But it won't.'"
+    },
+    
+    "anomaly_file_77": {
+        "title": "CLASSIFIED: The 'Scylla' Signature",
+        "description": "This signature (first logged as 'The Anomaly' by Dr. Aris) does not match any known stellar phenomena. It appears to 'shadow' vessels. Fleet command's official stance is that it is a sensor echo. All ships are ordered to proceed with their primary mission. Do not engage."
     }
 };
