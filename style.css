@@ -1,0 +1,181 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Consolas', 'Courier New', monospace;
+    background-color: #000;
+    color: #0F0;
+    overflow: hidden;
+}
+
+.menu-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.95);
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    z-index: 100;
+    gap: 15px;
+}
+.menu-screen.active {
+    display: flex;
+}
+.menu-screen h1 {
+    font-size: 3.5rem;
+    text-shadow: 0 0 15px #0F0;
+    margin: 0;
+}
+.menu-screen h2 {
+    font-size: 2rem;
+    text-shadow: 0 0 10px #0F0;
+}
+.menu-screen p {
+    font-size: 1.1rem;
+    color: #AAA;
+    margin-bottom: 20px;
+}
+
+#game-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: none;
+}
+#game-container.active {
+    display: block;
+}
+
+#scene-image {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    transition: background-image 1.5s ease-in-out;
+}
+
+#ui-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+#pause-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 45px;
+    height: 45px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    z-index: 50;
+    border: 2px solid #0F0;
+    border-radius: 50%;
+    padding: 0;
+    line-height: 45px;
+    text-align: center;
+    background: rgba(0, 20, 0, 0.5);
+}
+
+#world-state-panel {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 250px;
+    padding: 10px 15px;
+    background: rgba(0, 10, 0, 0.75);
+    border: 1px solid #0F0;
+    border-radius: 5px;
+    z-index: 50;
+    color: #0F0;
+}
+#world-state-panel h3 {
+    margin: 0 0 10px 0;
+    font-size: 1rem;
+    text-transform: uppercase;
+    border-bottom: 1px solid #070;
+    padding-bottom: 5px;
+}
+#world-state-panel p {
+    margin: 5px 0;
+    font-size: 0.9rem;
+}
+#world-state-panel span {
+    font-weight: bold;
+    text-shadow: 0 0 5px #0F0;
+}
+
+#dialogue-box {
+    width: 80%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 25px;
+    background: rgba(0, 10, 0, 0.85);
+    border: 1px solid #0F0;
+    border-radius: 5px;
+    box-shadow: 0 0 15px rgba(0, 255, 0, 0.3);
+}
+#narrative-text {
+    margin: 0;
+    font-size: 1.2rem;
+    line-height: 1.6;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.memory-text {
+    font-style: italic;
+    color: #9F9;
+    text-shadow: 0 0 8px #9F9;
+}
+
+#choice-container {
+    width: 80%;
+    max-width: 900px;
+    margin: 20px auto;
+    padding-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+}
+
+button {
+    font-family: 'Consolas', 'Courier New', monospace;
+    background: transparent;
+    border: 1px solid #0F0;
+    color: #0F0;
+    padding: 15px;
+    font-size: 1rem;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
+}
+
+.menu-button {
+    width: 250px;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.choice-btn {
+    width: 100%;
+    text-align: left;
+}
+
+button:hover {
+    background-color: #0F0;
+    color: #000;
+    box-shadow: 0 0 20px #0F0;
+}

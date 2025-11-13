@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DreamForge Prototype: ECHOS v5 (Audio)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="start-menu" class="menu-screen active">
+        <h1>ECHOS</h1>
+        <p>A "Decisions That Define Us" Prototype</p>
+        <button id="start-btn" class="menu-button">Initialize System</button>
+    </div>
+
+    <div id="pause-menu" class="menu-screen">
+        <h2>[ SYSTEM PAUSED ]</h2>
+        <button id="resume-btn" class="menu-button">Resume</button>
+        <button id="quit-btn" class="menu-button">Quit to Menu</button>
+    </div>
+
+    <div id="game-container">
+        <div id="scene-image"></div>
+        
+        <div id="ui-overlay">
+            
+            <button id="pause-btn">||</button>
+            
+            <div id="world-state-panel">
+                <h3>SYSTEM STATUS</h3>
+                <p>DR. ARIS: <span id="status-aris"></span></p>
+                <p>MISSION LOGS: <span id="status-logs"></span></p>
+            </div>
+
+            <div id="dialogue-box">
+                <p id="narrative-text"></p>
+            </div>
+            
+            <div id="choice-container">
+            </div>
+        </div>
+    </div>
+
+    <script src="database.js"></script>
+    <script src="memory.js"></script>
+    <script src="audio.js"></script>
+    <script src="story.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
